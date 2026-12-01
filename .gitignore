@@ -1,0 +1,15 @@
+# Dados reais de funcionários NÃO devem ir para o repositório
+entrada/*
+!entrada/.gitkeep
+base_fgts.xlsx
+*.xlsx
+!exemplos/*.xlsx
+
+# Arquivos temporários do Excel
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
