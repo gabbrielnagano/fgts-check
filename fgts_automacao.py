@@ -409,11 +409,12 @@ def salvar(caminho, base, log, det, res, mascara):
 # Principal
 # ============================================================================
 
-def main():
+def main(argv=None):
+    """Executa a verificação. Retorna um resumo (usado pela janela "Verificar FGTS.pyw")."""
     ap = argparse.ArgumentParser(description="Consolida lançamentos de FGTS e verifica duplicidades.")
     ap.add_argument("--entrada", type=Path, default=PASTA_ENTRADA_PADRAO)
     ap.add_argument("--base", type=Path, default=ARQUIVO_BASE_PADRAO)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     args.entrada.mkdir(parents=True, exist_ok=True)
     print(f"Pasta de entrada: {args.entrada}\nBase: {args.base}\n")
 
@@ -450,7 +451,7 @@ def main():
 
     if base.empty:
         print("\nNenhum lançamento encontrado.")
-        return
+        return {"novos": total_novos, "total": 0, "falhas": 0, "funcionarios": 0, "base": args.base}
 
     base["_o"] = ordem_comp(base["Competência"])
     base = base.sort_values(["Nome", "_o", "Data Pagamento"], kind="stable").drop(columns="_o").reset_index(drop=True)
@@ -470,6 +471,9 @@ def main():
         print(det[["Nome", "Competência", "Qtd. Lançamentos", "Qtd. Falhas (lançamentos a mais)",
                    "Onde está (aba / linha)"]].to_string(index=False))
     print(f"\nRelatório salvo em: {args.base}")
+    falhas = 0 if det.empty else int(det["Qtd. Falhas (lançamentos a mais)"].sum())
+    return {"novos": total_novos, "total": len(base), "falhas": falhas,
+            "funcionarios": len(res), "base": args.base}
 
 
 if __name__ == "__main__":
