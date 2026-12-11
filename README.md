@@ -27,7 +27,7 @@ Uma aba por ano (ex.: `FGTS 2025`, `FGTS 2026`) e um bloco por funcionário. O c
 
 ## Instalação
 
-Requer **Python 3.10+**.
+Requer **Python 3.10+**. No Windows, instale pelo [python.org](https://www.python.org/downloads/) marcando **"Add python.exe to PATH"**. Esse instalador já inclui o que a janela precisa (tkinter) e faz os arquivos `.py`/`.pyw` abrirem com duplo clique.
 
 ```bash
 git clone https://github.com/gabbrielnagano/fgts-check.git
@@ -37,13 +37,31 @@ pip install -r requirements.txt
 
 ## Como usar
 
+### Pela janela (recomendado)
+
 1. Coloque as planilhas de FGTS na pasta `entrada/`.
-2. Rode o script:
-   - **Windows:** dê dois cliques em `executar_fgts.bat`.
-   - **Terminal:** `python fgts_automacao.py`
-3. Abra o arquivo `base_fgts.xlsx` gerado na raiz do projeto.
+2. Dê dois cliques em **`Verificar FGTS.pyw`**.
+3. Clique em **Verificar duplicidades**. O resultado aparece na janela, com o resumo em destaque.
+4. Clique em **Abrir relatório** para ver o `base_fgts.xlsx` completo.
+
+Pela janela também dá para escolher outra pasta de entrada (**Alterar…**) e abrir a pasta atual (**Abrir pasta**).
+
+### Pelo terminal
+
+```bash
+python fgts_automacao.py
+```
 
 > Feche o `base_fgts.xlsx` no Excel antes de rodar novamente. Com o arquivo aberto, o Windows não deixa salvar.
+
+### Se o Windows bloquear a abertura
+
+O Windows marca arquivos baixados da internet (ZIP do GitHub, anexo de e-mail etc.) e pode bloquear a abertura deles. Para evitar:
+
+- **Baixe com `git clone`** (como em [Instalação](#instalação)). Arquivos clonados não recebem essa marca.
+- **Ou desbloqueie o ZIP antes de extrair:** clique com o botão direito no `.zip` → **Propriedades** → marque **Desbloquear** → **OK**. Depois extraia normalmente.
+- **Se aparecer "O Windows protegeu o computador":** clique em **Mais informações** → **Executar assim mesmo**.
+- **Se a mensagem disser "bloqueado pelo administrador":** é uma política da empresa. Peça liberação à TI ou rode pelo terminal (`python fgts_automacao.py`).
 
 ### Pastas e arquivos personalizados
 
@@ -60,7 +78,7 @@ python fgts_automacao.py --entrada "C:/RH/FGTS/entrada" --base "C:/RH/FGTS/base_
 | **Resumo por Funcionário** | Total de falhas, meses afetados e valor pago a mais por funcionário |
 | **Arquivos Processados** | Histórico de importações: data, lançamentos lidos, novos inseridos e removidos/alterados |
 
-Exemplo de saída no terminal:
+Exemplo de saída (na janela ou no terminal):
 
 ```
 - controle_fgts_exemplo.xlsx: 30 lançamento(s) lidos, 30 novo(s) inserido(s)
@@ -112,8 +130,8 @@ O `.gitignore` impede o envio de qualquer planilha da pasta `entrada/` e do `bas
 
 ```
 fgts-check/
-├── fgts_automacao.py            # script principal
-├── executar_fgts.bat            # atalho para Windows (duplo clique)
+├── fgts_automacao.py            # script principal (lógica e linha de comando)
+├── Verificar FGTS.pyw           # janela para rodar com duplo clique
 ├── requirements.txt
 ├── entrada/                     # coloque aqui as planilhas (ignoradas pelo git)
 └── exemplos/
